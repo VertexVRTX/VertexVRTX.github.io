@@ -133,6 +133,37 @@
     min-width:40px;
   }
 
+  /* ---------- services ---------- */
+  .services-grid{
+    display:grid;
+    grid-template-columns:repeat(6,1fr);
+    gap:16px;
+  }
+  .service-card{
+    grid-column:span 2;
+    background:var(--bg-card);border:1px solid var(--border);
+    border-radius:var(--radius);padding:22px 22px 24px;
+    transition:all .25s;
+    display:flex;flex-direction:column;gap:10px;
+  }
+  .service-card:nth-child(4),
+  .service-card:nth-child(5){grid-column:span 3;}
+  .service-card:hover{
+    border-color:var(--accent-dim);
+    transform:translateY(-3px);
+    background:var(--bg-hover);
+  }
+  .service-num{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;color:var(--accent);
+  }
+  .service-title{
+    font-size:17px;font-weight:600;
+  }
+  .service-desc{
+    font-size:13.5px;color:var(--text-dim);line-height:1.6;
+  }
+
   /* ---------- skills ---------- */
   .skills-grid{
     display:grid;grid-template-columns:repeat(3,1fr);gap:16px;
@@ -341,7 +372,7 @@
     flex-shrink:0;
   }
 
-  /* Copy items (Email, Discord) — теперь выглядят как contact-link */
+  /* Copy items (Email, Discord) */
   .copy-item{
     padding:14px 12px;
     background:var(--bg-card);
@@ -441,6 +472,13 @@
   footer a:hover{color:var(--accent);}
 
   /* ---------- responsive ---------- */
+  @media (max-width:900px){
+    .services-grid{grid-template-columns:repeat(2,1fr);}
+    .service-card,
+    .service-card:nth-child(4),
+    .service-card:nth-child(5){grid-column:auto;}
+    .service-card:nth-child(5){grid-column:1 / -1;}
+  }
   @media (max-width:720px){
     .nav-links{
       display:none;
@@ -458,6 +496,8 @@
     .nav-links.active{display:flex;}
     .mobile-menu{display:block;}
     .hero h1{font-size:36px;}
+    .services-grid{grid-template-columns:1fr;}
+    .service-card:nth-child(5){grid-column:auto;}
     .skills-grid{grid-template-columns:1fr;}
     .projects-grid{grid-template-columns:1fr;}
     .project-featured{grid-template-columns:1fr;}
@@ -475,6 +515,7 @@
   <div class="wrap">
     <a href="#" class="logo">Vertex</a>
     <ul class="nav-links">
+      <li><a href="#services">services</a></li>
       <li><a href="#skills">skills</a></li>
       <li><a href="#projects">projects</a></li>
       <li><a href="#assessment">assessment</a></li>
@@ -514,11 +555,47 @@
   </div>
 </header>
 
+<!-- services -->
+<section id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="idx">01</span><h2>Services</h2><span class="rule"></span>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <span class="service-num">// 01</span>
+        <h3 class="service-title">Bug Fixing</h3>
+        <div class="service-desc">Tracking down and fixing gameplay, physics and logic bugs in existing Unity projects.</div>
+      </div>
+      <div class="service-card">
+        <span class="service-num">// 02</span>
+        <h3 class="service-title">Gameplay Mechanics</h3>
+        <div class="service-desc">Player controllers, enemy behavior, game states and core loops built from scratch.</div>
+      </div>
+      <div class="service-card">
+        <span class="service-num">// 03</span>
+        <h3 class="service-title">UI Implementation</h3>
+        <div class="service-desc">Menus, HUD and in-game UI, wired to game logic through events instead of polling.</div>
+      </div>
+      <div class="service-card">
+        <span class="service-num">// 04</span>
+        <h3 class="service-title">Physics & Rigidbody</h3>
+        <div class="service-desc">Rigidbody-driven mechanics, joints, collisions and stable simulations.</div>
+      </div>
+      <div class="service-card">
+        <span class="service-num">// 05</span>
+        <h3 class="service-title">Performance Optimization</h3>
+        <div class="service-desc">Profiling, object pooling and GC reduction to keep frame rate stable.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- skills -->
 <section id="skills">
   <div class="wrap">
     <div class="section-head">
-      <span class="idx">01</span><h2>Skills</h2><span class="rule"></span>
+      <span class="idx">02</span><h2>Skills</h2><span class="rule"></span>
     </div>
     <div class="skills-grid">
       <div class="skill-card">
@@ -583,7 +660,7 @@
 <section id="projects">
   <div class="wrap">
     <div class="section-head">
-      <span class="idx">02</span><h2>Projects</h2><span class="rule"></span>
+      <span class="idx">03</span><h2>Projects</h2><span class="rule"></span>
     </div>
     <div class="projects-grid">
 
@@ -794,12 +871,12 @@
 <section id="assessment">
   <div class="wrap">
     <div class="section-head">
-      <span class="idx">03</span><h2>Skill Assessment</h2><span class="rule"></span>
+      <span class="idx">04</span><h2>Skill Assessment</h2><span class="rule"></span>
     </div>
     <div class="assessment-box">
       <span class="tag">// honest read of the repos above, not self-reported</span>
       <p>
-        This is a solid <b>junior-to-mid-level Unity generalist</b> portfolio. The consistent strength
+        This is a solid <b>Junior Unity Gameplay Programmer | C# | Gameplay Systems & Bug Fixing</b> portfolio. The consistent strength
         across all six projects is <b>systems architecture</b>, not just "making a mechanic work":
         state machines instead of boolean flags, manager classes communicating through events instead of
         per-frame polling, object pooling used by default once it was learned, and a recurring habit of
@@ -845,7 +922,7 @@
       itch.io
     </a>
 
-    <!-- Copy items — без лишней иконки копирования, ровно как у ссылок -->
+    <!-- Copy items -->
     <div class="copy-item" onclick="copyText(this,'vertexsdev@gmail.com')">
       <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
       <div>
